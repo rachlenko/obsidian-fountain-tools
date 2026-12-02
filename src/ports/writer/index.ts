@@ -218,7 +218,6 @@ export function register(host: PortHost): void {
     id: `${NAME}-select-current-scene`,
     name: "Выделить текущую сцену",
     icon: "text-select",
-    hotkeys: [{ modifiers: ["Mod", "Shift"], key: "l" }],
     checkCallback: withTarget((t) => {
       const cursor = t.cursor();
       if (cursor === undefined) {

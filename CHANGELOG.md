@@ -7,6 +7,11 @@ Add new entries under **Unreleased** as you work on `dev`, grouped as Added, Cha
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-02
+
+### Changed
+- «Выделить текущую сцену» no longer comes with a default hotkey (Obsidian plugin guidelines); assign one in Settings → Hotkeys if you want Mod+Shift+L.
+
 ## [2.0.0] - 2026-12-02
 
 Fountain Tools: Fountain Stage merged with the other Fountain plugins, so none of them (and no external program) is needed.
@@ -14,7 +19,7 @@ Fountain Tools: Fountain Stage merged with the other Fountain plugins, so none o
 ### Added
 - Ported, so no other Fountain plugin is needed (all MIT, see THIRD_PARTY_NOTICES.md; no licensing or network code):
   - Fountain Editor: script styling while editing ```fountain blocks (and notes tagged `fountain` or named `.fountain.md`), its `--fountain-*` CSS variables.
-  - Fountain (bgrundmann): filtered copies (remove a character's dialogue, scenes/sections, element types), `[[todo:]]` `[[+]]` `[[-]]` `[[@метка]]` notes with margin marks and a to-do list, index cards view with drag to reorder, select current scene (Mod+Shift+L), add/remove scene numbers, snippets, rehearsal blackout, `# boneyard`, folding, spell-check toggle.
+  - Fountain (bgrundmann): filtered copies (remove a character's dialogue, scenes/sections, element types), `[[todo:]]` `[[+]]` `[[-]]` `[[@метка]]` notes with margin marks and a to-do list, index cards view with drag to reorder, select current scene (hotkey optional), add/remove scene numbers, snippets, rehearsal blackout, `# boneyard`, folding, spell-check toggle.
   - Fountain Reference Panel: panel of incoming `[[>note]]` references with outgoing links, project-folder filter, reference report note.
   - Scene Notes to Fountain: export a folder of scene notes to a Fountain outline (`.fountain` or a note with a ```fountain block), with saved note groups.
 - fountain2pdf leaves out `# boneyard` and `# Snippets` sections.
