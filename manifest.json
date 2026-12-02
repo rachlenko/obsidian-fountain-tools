@@ -1,0 +1,10 @@
+{
+  "id": "fountain-tools",
+  "name": "Fountain Tools",
+  "version": "2.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Write plays and screenplays in Fountain, in .fountain files or fountain blocks in notes: formatting, checks, rehearsal, outlines, references and PDF export with watermark. Cyrillic included.",
+  "author": "Evgeny Rachlenko",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/rachlenko"
+}

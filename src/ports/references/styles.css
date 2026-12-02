@@ -1,0 +1,85 @@
+/*
+ * Script references panel. Ported from Fountain Reference Panel by Michael Lip
+ * (https://github.com/theluckystrike/fountain-reference-panel), MIT License.
+ */
+.fountain-tools-references {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.fountain-tools-references-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.fountain-tools-references-note {
+  flex: 1;
+  overflow: hidden;
+  font-weight: var(--font-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fountain-tools-references-status,
+.fountain-tools-references-time {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-tools-references-failures {
+  padding: var(--size-4-2);
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+
+.fountain-tools-references-row {
+  padding: var(--size-4-2) 0;
+  border-top: var(--border-width) solid var(--background-modifier-border);
+}
+
+.fountain-tools-references-row-head,
+.fountain-tools-references-target {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+}
+
+.fountain-tools-references-source {
+  overflow-wrap: anywhere;
+}
+
+.fountain-tools-references-source.is-unresolved {
+  color: var(--text-faint);
+}
+
+.fountain-tools-references-line,
+.fountain-tools-references-before {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-tools-references-scene {
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  text-transform: uppercase;
+}
+
+.fountain-tools-references-context {
+  user-select: text;
+}
+
+.fountain-tools-references-outgoing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+  padding-top: var(--size-4-2);
+  border-top: var(--border-width) solid var(--background-modifier-border);
+}
+
+.fountain-tools-references-heading {
+  font-weight: var(--font-semibold);
+}

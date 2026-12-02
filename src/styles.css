@@ -1,0 +1,1427 @@
+/* The .fountain editor. Obsidian only styles its own markdown editor,
+   so this view sets up CodeMirror's look from Obsidian's theme variables. */
+
+.fountain-stage-view {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.fountain-stage-view .cm-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: transparent;
+  color: var(--text-normal);
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+}
+
+.fountain-stage-view .cm-editor.cm-focused {
+  outline: none;
+}
+
+/* Centre the line numbers and text together, so the numbers sit beside the text. */
+.fountain-stage-view .cm-scroller {
+  justify-content: center;
+  line-height: var(--line-height-normal);
+}
+
+.fountain-stage-view .cm-content {
+  padding: var(--file-margins);
+  caret-color: var(--caret-color);
+}
+
+/* Strips at the top of a script, for a sprint, read-through or table read going on. */
+.fountain-stage-strips {
+  flex: none;
+}
+
+.fountain-stage-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-3);
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-strip-label {
+  font-weight: var(--font-semibold);
+}
+
+.fountain-stage-strip-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fountain-stage-strip button {
+  font-size: var(--font-ui-small);
+}
+
+/* The lines a table read is reading. */
+.fountain-stage-view .cm-line.fountain-stage-read-line {
+  background-color: rgba(var(--color-blue-rgb), 0.14);
+  box-shadow: inset 3px 0 0 rgba(var(--color-blue-rgb), 0.6);
+}
+
+.fountain-stage-view .cm-line.fountain-stage-read-line.fountain-stage-faded {
+  opacity: 1;
+}
+
+/* Typewriter mode: room above and below the text, so any line can sit in the middle, and the rest faded. */
+.fountain-stage-view .fountain-stage-typewriter .cm-content {
+  padding-top: 45vh;
+  padding-bottom: 45vh;
+}
+
+.fountain-stage-view .cm-line.fountain-stage-faded {
+  opacity: 0.3;
+  transition: opacity 150ms ease-out;
+}
+
+/* Obsidian's "Readable line length" setting. */
+.fountain-stage-view.is-readable-line-width .cm-content {
+  max-width: var(--file-line-width);
+}
+
+.fountain-stage-view .cm-cursor {
+  border-left-color: var(--caret-color);
+}
+
+.fountain-stage-view .cm-selectionBackground,
+.fountain-stage-view .cm-editor.cm-focused .cm-selectionBackground {
+  background: var(--text-selection);
+}
+
+.fountain-stage-view .cm-activeLine {
+  background: transparent;
+}
+
+.fountain-stage-view .cm-gutters {
+  background: transparent;
+  border: none;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.fountain-stage-view .cm-gutters + .cm-content {
+  padding-left: var(--size-4-3);
+}
+
+/* --- Script formatting ---------------------------------------------------
+   Each line gets pw-line plus a class for what it is. Laid out as a stage
+   play: cues centred, stage directions indented and in italics. */
+
+.fountain-stage-view .pw-title-page {
+  color: var(--text-muted);
+}
+
+.fountain-stage-view .pw-title-key {
+  color: var(--text-faint);
+}
+
+/* Sections never print, so they're shown faintly, as structure. */
+.fountain-stage-view .pw-section {
+  color: var(--text-faint);
+}
+
+.fountain-stage-view .pw-scene-heading {
+  font-weight: var(--font-bold);
+}
+
+/* Act headings: scene headings the style's act pattern picks out. */
+.fountain-stage-view .pw-scene-heading.pw-act {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fountain-stage-view .pw-scene-number {
+  color: var(--text-muted);
+}
+
+.fountain-stage-view .pw-character {
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.fountain-stage-view .pw-parenthetical {
+  text-align: center;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.fountain-stage-view .pw-dialogue {
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+.fountain-stage-view .pw-action {
+  padding-left: 25%;
+  font-style: italic;
+}
+
+.fountain-stage-view .pw-lyric {
+  padding-left: 10%;
+}
+
+/* Emphasis inside text that's already in italics shows upright. */
+.fountain-stage-view .pw-action .pw-italic,
+.fountain-stage-view .pw-parenthetical .pw-italic {
+  font-style: normal;
+}
+
+.fountain-stage-view .pw-transition {
+  text-align: right;
+}
+
+.fountain-stage-view .pw-centered {
+  text-align: center;
+}
+
+.fountain-stage-view .pw-page-break {
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.fountain-stage-view .pw-preface-list-item {
+  padding-left: 1.5em;
+}
+
+.fountain-stage-view .pw-breakdown-heading {
+  font-weight: var(--font-bold);
+}
+
+.fountain-stage-view .pw-synopsis {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Inline emphasis and markup. */
+
+.fountain-stage-view .pw-bold {
+  font-weight: var(--font-bold);
+}
+
+.fountain-stage-view .pw-italic {
+  font-style: italic;
+}
+
+.fountain-stage-view .pw-underline {
+  text-decoration: underline;
+}
+
+.fountain-stage-view .pw-link {
+  color: var(--link-color);
+}
+
+.fountain-stage-view .pw-marker {
+  color: var(--text-faint);
+}
+
+.fountain-stage-view .pw-note {
+  color: var(--text-muted);
+  background-color: var(--text-highlight-bg);
+  border-radius: var(--radius-s);
+}
+
+.fountain-stage-view .pw-boneyard {
+  color: var(--text-faint);
+}
+
+/* Text in a note or the boneyard isn't part of the script. */
+.fountain-stage-view .pw-boneyard *,
+.fountain-stage-view .pw-note * {
+  color: inherit;
+}
+
+/* Links to vault notes: Ctrl/Cmd-click opens one while editing, a click in reading view. A link's mark can be inside its note's or outside it. */
+.fountain-stage-view .pw-note .pw-vault-link,
+.fountain-stage-view .pw-vault-link,
+.fountain-stage-view .pw-vault-link .pw-note {
+  color: var(--link-color);
+  text-decoration: var(--link-decoration);
+}
+
+.fountain-stage-view .pw-note .pw-vault-link.is-unresolved,
+.fountain-stage-view .pw-vault-link.is-unresolved,
+.fountain-stage-view .pw-vault-link.is-unresolved .pw-note {
+  color: var(--link-unresolved-color);
+  opacity: var(--link-unresolved-opacity);
+  text-decoration: var(--link-unresolved-decoration-style) underline;
+  text-decoration-color: var(--link-unresolved-decoration-color);
+}
+
+.fountain-stage-view.is-reading .pw-note {
+  background-color: transparent;
+}
+
+.fountain-stage-view.is-reading .pw-vault-link {
+  cursor: var(--cursor-link);
+}
+
+/* Reading view: not editable, so no cursor, and a page break is a rule. */
+.fountain-stage-view.is-reading .cm-content {
+  caret-color: transparent;
+}
+
+.fountain-stage-view.is-reading .cm-cursorLayer {
+  display: none;
+}
+
+.fountain-stage-view.is-reading .pw-page-break {
+  color: transparent;
+  background: linear-gradient(var(--background-modifier-border), var(--background-modifier-border)) center / 100% 1px no-repeat;
+}
+
+/* Where the PDF's pages break. Padding, not margin, so the editor measures the rule's full height. */
+.fountain-stage-view .fountain-stage-page-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) 0;
+  color: var(--text-faint);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-smaller);
+  font-style: normal;
+  font-weight: normal;
+  text-transform: none;
+  user-select: none;
+}
+
+.fountain-stage-view .fountain-stage-page-rule::before {
+  content: "";
+  flex: 1;
+  border-top: var(--border-width) dashed var(--background-modifier-border-hover);
+}
+
+.fountain-stage-view .fountain-stage-page-rule-note {
+  font-style: italic;
+}
+
+/* Settings: lists of styles and fonts */
+.fountain-stage-settings-list {
+  margin-top: 0;
+}
+
+.fountain-stage-settings-detail {
+  color: var(--text-muted);
+}
+
+.fountain-stage-settings-problem {
+  color: var(--text-error);
+}
+
+/* Script outline sidebar */
+.fountain-stage-outline {
+  padding: var(--size-4-2);
+}
+
+.fountain-stage-outline .tree-item-self.is-active {
+  background-color: var(--nav-item-background-active);
+  color: var(--nav-item-color-active);
+}
+
+/* Where a dragged scene will go. */
+.fountain-stage-outline .tree-item-self.is-drop-before {
+  box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.fountain-stage-outline .tree-item-self.is-drop-after {
+  box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+
+.fountain-stage-renumber-list ul {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.fountain-stage-outline .tree-item.is-collapsed > .tree-item-children {
+  display: none;
+}
+
+.fountain-stage-outline-act {
+  font-weight: var(--font-semibold);
+}
+
+.fountain-stage-outline-section {
+  font-weight: var(--font-semibold);
+}
+
+.fountain-stage-outline-action {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* By beat, an act is a divider where it falls. */
+.fountain-stage-outline .fountain-stage-outline-act-marker {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  letter-spacing: 0.05em;
+  border-top: var(--border-width) dashed var(--background-modifier-border);
+  border-radius: 0;
+}
+
+.fountain-stage-outline-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-outline-views {
+  display: inline-flex;
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-hover);
+  padding: 2px;
+}
+
+.fountain-stage-outline-views button.fountain-stage-outline-view {
+  padding: var(--size-2-1) var(--size-4-2);
+  height: auto;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.fountain-stage-outline-views button.fountain-stage-outline-view.is-active {
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: var(--input-shadow);
+}
+
+.fountain-stage-outline-actions {
+  display: inline-flex;
+  gap: var(--size-2-1);
+}
+
+.fountain-stage-outline-hint {
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-outline-note {
+  flex: none;
+  align-self: flex-start;
+  padding: var(--size-2-1);
+  color: var(--text-faint);
+}
+
+.fountain-stage-outline-note svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.fountain-stage-synopsis-input {
+  width: 100%;
+}
+
+.fountain-stage-outline-scene {
+  font-size: var(--font-ui-smaller);
+}
+
+.fountain-stage-outline-number,
+.fountain-stage-outline-synopsis {
+  color: var(--text-muted);
+}
+
+.fountain-stage-outline-synopsis {
+  font-size: var(--font-ui-smaller);
+  font-style: italic;
+}
+
+.fountain-stage-outline-runtime {
+  white-space: nowrap;
+}
+
+/* How far over or under its target an item runs. */
+.fountain-stage-outline-delta {
+  margin-right: var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.fountain-stage-outline-delta.is-over {
+  color: var(--text-error);
+}
+
+.fountain-stage-outline-delta.is-under,
+.fountain-stage-outline-delta.is-on-target {
+  color: var(--text-muted);
+}
+
+/* The play's runtime against its target, above the outline. */
+.fountain-stage-outline-play {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-2);
+  margin-bottom: var(--size-4-1);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-outline-play-name {
+  font-weight: var(--font-semibold);
+}
+
+.fountain-stage-outline-play-time {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* The current pass, above the outline, and a tick for each scene. */
+.fountain-stage-outline-pass {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-2);
+  margin-bottom: var(--size-4-1);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-outline-pass-name {
+  font-weight: var(--font-semibold);
+}
+
+.fountain-stage-outline-pass-count {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fountain-stage-outline .fountain-stage-outline-tick {
+  flex-shrink: 0;
+  margin: 0 var(--size-4-2) 0 0;
+}
+
+/* Character name completion, in Obsidian's look for suggestions. */
+.fountain-stage-view .cm-editor .cm-tooltip {
+  background-color: var(--background-primary);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  overflow: hidden;
+}
+
+.fountain-stage-view .cm-editor .cm-tooltip-autocomplete > ul {
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  padding: var(--size-2-2);
+  max-height: 16em;
+}
+
+.fountain-stage-view .cm-editor .cm-tooltip-autocomplete > ul > li {
+  padding: var(--size-4-1) var(--size-4-2);
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+}
+
+.fountain-stage-view .cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.fountain-stage-view .cm-editor .cm-completionMatchedText {
+  text-decoration: none;
+  font-weight: var(--font-semibold);
+}
+
+/* Pause words settings page */
+.fountain-stage-pause-words-source {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-pause-words-row {
+  display: grid;
+  grid-template-columns: minmax(6em, 1fr) repeat(3, 5em) var(--icon-size);
+  gap: var(--size-4-2);
+  align-items: center;
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-pause-words-row input {
+  width: 100%;
+  min-width: 0;
+}
+
+.fountain-stage-pause-words-header {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Rename character */
+.fountain-stage-rename-warning {
+  color: var(--text-warning);
+}
+
+.fountain-stage-rename-preview {
+  margin: 0 0 var(--size-4-3);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.fountain-stage-rename-preview summary {
+  cursor: var(--cursor);
+}
+
+.fountain-stage-rename-preview ul {
+  list-style: none;
+  padding-left: 0;
+  max-height: 12em;
+  overflow-y: auto;
+}
+
+.fountain-stage-rename-preview li {
+  overflow-wrap: anywhere;
+  margin-bottom: var(--size-2-1);
+}
+
+.fountain-stage-rename-line {
+  display: inline-block;
+  min-width: 3em;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.fountain-stage-rename-preview mark {
+  background-color: var(--text-highlight-bg);
+  color: var(--text-normal);
+}
+
+/* Script report */
+.fountain-stage-report {
+  padding: var(--size-4-4);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-report-title {
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-report h4 {
+  margin: var(--size-4-6) 0 var(--size-4-2);
+}
+
+.fountain-stage-report-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7em, 1fr));
+  gap: var(--size-4-2);
+}
+
+.fountain-stage-report-total {
+  padding: var(--size-4-2) var(--size-4-3);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.fountain-stage-report-total-value {
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.fountain-stage-report-total-label,
+.fountain-stage-report-note {
+  color: var(--text-muted);
+}
+
+.fountain-stage-report-table-wrap {
+  overflow-x: auto;
+}
+
+.fountain-stage-report-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.fountain-stage-report-table th,
+.fountain-stage-report-table td {
+  padding: var(--size-2-2) var(--size-4-2);
+  border-bottom: var(--border-width) solid var(--background-modifier-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.fountain-stage-report-table th {
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+}
+
+.fountain-stage-report-table .is-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fountain-stage-report-cast {
+  color: var(--text-muted);
+}
+
+.fountain-stage-report-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fountain-stage-report-link:hover {
+  color: var(--text-accent);
+  text-decoration: underline;
+}
+
+/* Who's in each scene: names stay put while the scenes scroll. */
+.fountain-stage-report-chart {
+  width: auto;
+}
+
+.fountain-stage-report-chart tbody th {
+  position: sticky;
+  left: 0;
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+}
+
+.fountain-stage-report-chart .is-scene {
+  text-align: center;
+  min-width: 2em;
+  padding-left: var(--size-2-1);
+  padding-right: var(--size-2-1);
+}
+
+.fountain-stage-report-chart td.is-in {
+  color: var(--text-accent);
+}
+
+.fountain-stage-report-doubling {
+  padding-left: var(--size-4-4);
+}
+
+/* The cast size to check the play against */
+.fountain-stage-report-cast-size {
+  margin: var(--size-4-2) 0;
+}
+
+.fountain-stage-report-cast-input {
+  width: 5em;
+  margin: 0 var(--size-4-1);
+}
+
+.fountain-stage-report-note.is-warning {
+  color: var(--text-error);
+}
+
+/* Export dialog */
+.fountain-stage-export-note {
+  margin-top: var(--size-4-1);
+  color: var(--text-accent);
+}
+
+/* Line bank */
+.fountain-stage-line-bank-input {
+  width: 100%;
+  font-family: var(--font-monospace);
+}
+
+.fountain-stage-line-bank-more {
+  color: var(--text-muted);
+}
+
+/* Lines changed since a frozen draft: on screen only. */
+.fountain-stage-view .cm-line.fountain-stage-changed {
+  background-color: rgba(var(--color-yellow-rgb), 0.14);
+  box-shadow: inset 3px 0 0 rgba(var(--color-yellow-rgb), 0.6);
+}
+
+.fountain-stage-changes-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-4);
+}
+
+.fountain-stage-changes .fountain-stage-changes-same {
+  color: var(--text-faint);
+}
+
+.fountain-stage-changes-added td:first-child {
+  color: var(--color-green);
+}
+
+.fountain-stage-changes-cut td:first-child {
+  color: var(--color-red);
+}
+
+.fountain-stage-changes-was {
+  color: var(--text-muted);
+}
+
+/* What the checks find: on screen only. */
+.fountain-stage-view .fountain-stage-check {
+  text-decoration: underline wavy rgba(var(--color-orange-rgb), 0.8);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+
+/* Overlap slashes, where the next speaker comes in. */
+.fountain-stage-view .pw-overlap {
+  color: var(--text-accent);
+  font-weight: var(--font-bold);
+}
+
+/* Checks tab */
+.fountain-stage-checks-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2) var(--size-4-6);
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-checks-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  cursor: pointer;
+}
+
+.fountain-stage-checks-count {
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+}
+
+.fountain-stage-checks-none {
+  margin-top: var(--size-4-2);
+  color: var(--text-faint);
+}
+
+.fountain-stage-checks-list {
+  margin-top: var(--size-4-2);
+}
+
+.fountain-stage-checks-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-3);
+  padding: var(--size-4-2) 0;
+  border-bottom: var(--border-width) solid var(--background-modifier-border);
+}
+
+.fountain-stage-checks-finding.is-dismissed {
+  color: var(--text-faint);
+}
+
+.fountain-stage-checks-where {
+  flex: none;
+  min-width: 4.5em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fountain-stage-checks-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fountain-stage-checks-also {
+  margin-top: var(--size-2-1);
+  color: var(--text-muted);
+}
+
+.fountain-stage-checks-dismiss {
+  flex: none;
+}
+
+/* Speech length map */
+.fountain-stage-checks-map {
+  position: relative;
+  margin: var(--size-4-3) 0 var(--size-4-4);
+}
+
+.fountain-stage-checks-map svg {
+  display: block;
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+}
+
+.fountain-stage-checks-map svg.is-pointing {
+  cursor: pointer;
+}
+
+.fountain-stage-checks-map-bar {
+  fill: var(--text-faint);
+}
+
+.fountain-stage-checks-map-bar.is-monologue {
+  fill: var(--interactive-accent);
+}
+
+.fountain-stage-checks-map-bar.is-hovered {
+  fill: var(--text-normal);
+}
+
+.fountain-stage-checks-map-scene,
+.fountain-stage-checks-map-base,
+.fountain-stage-checks-map-limit {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
+}
+
+.fountain-stage-checks-map-scene {
+  stroke: var(--background-modifier-border);
+}
+
+.fountain-stage-checks-map-base {
+  stroke: var(--text-faint);
+}
+
+.fountain-stage-checks-map-limit {
+  stroke: var(--text-muted);
+  stroke-dasharray: 4 3;
+}
+
+.fountain-stage-checks-map-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--size-2-2);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.fountain-stage-checks-map-tip {
+  position: absolute;
+  bottom: calc(100% + var(--size-2-2));
+  left: var(--tip-left, 0);
+  padding: var(--size-2-1) var(--size-4-2);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background-color: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.fountain-stage-checks-map-tip.is-right {
+  transform: translateX(-100%);
+}
+
+.fountain-stage-checks .is-monologue td:nth-child(2) {
+  color: var(--text-accent);
+}
+
+/* Find and replace in a script: CodeMirror's search bar, in Obsidian's colours */
+.fountain-stage-view .cm-panels {
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+.fountain-stage-view .cm-panels-top {
+  border-bottom: var(--border-width) solid var(--background-modifier-border);
+}
+
+.fountain-stage-view .cm-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-1) var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-8) var(--size-4-2) var(--size-4-2);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-view .cm-search input.cm-textfield {
+  margin: 0;
+  padding: var(--size-2-2) var(--size-4-2);
+  border: var(--input-border-width, 1px) solid var(--background-modifier-border);
+  border-radius: var(--input-radius, var(--radius-s));
+  background-color: var(--background-modifier-form-field);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-view .cm-search input.cm-textfield:focus {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.fountain-stage-view .cm-search input.cm-textfield::placeholder {
+  color: var(--text-faint);
+}
+
+.fountain-stage-view .cm-search button.cm-button {
+  margin: 0;
+  padding: var(--size-2-2) var(--size-4-2);
+  border: none;
+  border-radius: var(--button-radius, var(--radius-s));
+  background-image: none;
+  background-color: var(--interactive-normal);
+  box-shadow: var(--input-shadow);
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  text-transform: none;
+}
+
+.fountain-stage-view .cm-search button.cm-button:hover {
+  background-color: var(--interactive-hover);
+}
+
+.fountain-stage-view .cm-search label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  margin: 0;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.fountain-stage-view .cm-search button[name="close"] {
+  position: absolute;
+  top: var(--size-4-2);
+  right: var(--size-4-2);
+  padding: 0 var(--size-4-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-medium);
+  cursor: var(--cursor);
+}
+
+.fountain-stage-view .cm-searchMatch {
+  background-color: rgba(var(--color-yellow-rgb), 0.35);
+  border-radius: var(--radius-s);
+  outline: none;
+}
+
+.fountain-stage-view .cm-searchMatch-selected,
+.fountain-stage-view .cm-searchMatch-selected * {
+  background-color: var(--text-selection);
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+/* Search scripts panel */
+.fountain-stage-search-box {
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-search-box input {
+  width: 100%;
+}
+
+.fountain-stage-search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-1) var(--size-4-4);
+  margin-bottom: var(--size-4-2);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-search-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  cursor: pointer;
+}
+
+.fountain-stage-search-summary {
+  margin-bottom: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-search-file {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  padding: var(--size-2-2) 0;
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+.fountain-stage-search-fold {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+
+.fountain-stage-search-fold svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.fountain-stage-search-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fountain-stage-search-count {
+  color: var(--text-faint);
+  font-weight: var(--font-normal);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+.fountain-stage-search-lines {
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-search-line {
+  display: flex;
+  gap: var(--size-4-2);
+  padding: var(--size-2-2) var(--size-4-1) var(--size-2-2) var(--size-4-4);
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.fountain-stage-search-line:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+.fountain-stage-search-number {
+  flex: none;
+  min-width: 2.5em;
+  color: var(--text-faint);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fountain-stage-search-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fountain-stage-search-match {
+  background-color: rgba(var(--color-yellow-rgb), 0.35);
+  color: var(--text-normal);
+  border-radius: var(--radius-s);
+}
+
+/* Beat map */
+.fountain-stage-beat-map {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.fountain-stage-beat-map > .pane-empty {
+  padding: var(--size-4-4);
+}
+
+.fountain-stage-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2) var(--size-4-6);
+  padding: var(--size-4-2) var(--size-4-3);
+  border-bottom: var(--border-width) solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-map-toggle,
+.fountain-stage-map-framework {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  cursor: pointer;
+}
+
+.fountain-stage-map-zoom {
+  display: inline-flex;
+  gap: var(--size-2-1);
+  margin-left: auto;
+}
+
+.fountain-stage-map-zoom .is-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.fountain-stage-map-scroller {
+  flex: 1;
+  overflow: auto;
+}
+
+.fountain-stage-map-canvas {
+  position: relative;
+  min-height: 100%;
+  padding: var(--size-4-3) 0;
+}
+
+.fountain-stage-map-row {
+  position: relative;
+  margin-bottom: var(--size-4-2);
+}
+
+.fountain-stage-map-row > * {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+}
+
+.fountain-stage-map-targets {
+  height: 18px;
+}
+
+.fountain-stage-map-target-label {
+  padding: 0 var(--size-2-2);
+  border-left: 1px dashed var(--text-accent);
+  color: var(--text-accent);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+  background-color: var(--background-primary);
+  border-radius: var(--radius-s);
+  z-index: 2;
+}
+
+.fountain-stage-map-target-line {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed var(--text-accent);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fountain-stage-map-acts {
+  height: 20px;
+}
+
+.fountain-stage-map-act {
+  padding-left: var(--size-2-2);
+  border-left: 2px solid var(--text-faint);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fountain-stage-map-beats {
+  height: 44px;
+}
+
+.fountain-stage-map-beat {
+  height: 40px;
+  padding: var(--size-2-2) var(--size-4-2);
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background-color: rgba(var(--color-purple-rgb), 0.18);
+  border: var(--border-width) solid rgba(var(--color-purple-rgb), 0.35);
+  cursor: pointer;
+}
+
+.fountain-stage-map-beat.is-empty {
+  background-color: transparent;
+  border-style: dashed;
+}
+
+.fountain-stage-map-beat-name,
+.fountain-stage-map-scene-head {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.fountain-stage-map-beat-meta,
+.fountain-stage-map-scene-runtime {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.fountain-stage-map-scenes {
+  height: 132px;
+}
+
+.fountain-stage-map-scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+  height: 128px;
+  padding: var(--size-4-2) var(--size-4-2) 26px;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background-color: var(--background-secondary);
+  border: var(--border-width) solid var(--background-modifier-border);
+  cursor: pointer;
+}
+
+.fountain-stage-map-scene:hover,
+.fountain-stage-map-beat:hover {
+  border-color: var(--interactive-accent);
+}
+
+.fountain-stage-map-scene.is-empty {
+  border-style: dashed;
+}
+
+.fountain-stage-map-scene-number {
+  color: var(--text-muted);
+}
+
+.fountain-stage-map-scene-synopsis {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-style: italic;
+}
+
+.fountain-stage-map-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--size-2-2);
+  height: 18px;
+}
+
+.fountain-stage-map-action {
+  position: absolute;
+  top: 0;
+  height: 18px;
+  margin-left: 1px;
+  padding: 0 var(--size-2-2);
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background-color: rgba(var(--color-cyan-rgb), 0.22);
+  font-size: var(--font-ui-smaller);
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fountain-stage-map-action:hover {
+  background-color: rgba(var(--color-cyan-rgb), 0.4);
+}
+
+.fountain-stage-map-scene.is-drop-before,
+.fountain-stage-map-beat.is-drop-before {
+  box-shadow: inset 3px 0 0 var(--interactive-accent);
+}
+
+.fountain-stage-map-scene.is-drop-after,
+.fountain-stage-map-beat.is-drop-after {
+  box-shadow: inset -3px 0 0 var(--interactive-accent);
+}
+
+/* Set up a play: each folder's status, and the button in the first-run notice. */
+.fountain-stage-setup-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.fountain-stage-setup-button {
+  margin-top: var(--size-4-2);
+}
+
+/* ===================================================================
+ * Fountain Tools: ```fountain blocks in notes, drawn as a script page.
+ * Adapted from Fountain Codeblock by Thomas Volden (MIT); laid out like the
+ * «Русская пьеса» PDF style: names centred over a dialogue column.
+ * =================================================================== */
+
+.fountain-block {
+  --fountain-font: "Courier New", "Courier Prime", "PT Mono", Courier, monospace;
+  --fountain-width: 60ch;
+  font-family: var(--fountain-font);
+  font-size: var(--font-text-size, 16px);
+  line-height: 1.25;
+  color: var(--text-normal);
+  max-width: calc(var(--fountain-width) + 8ch);
+  margin: 0 auto;
+  padding: 2em 4ch;
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  box-shadow: var(--shadow-s, 0 1px 4px rgba(0, 0, 0, 0.15));
+  overflow-x: auto;
+}
+.fountain-block p,
+.fountain-block h1,
+.fountain-block h3 {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  color: inherit;
+}
+.fountain-script { max-width: var(--fountain-width); margin: 0 auto; }
+.fountain-block .bold { font-weight: bold; }
+.fountain-block .italic { font-style: italic; }
+.fountain-block .underline { text-decoration: underline; }
+
+.fountain-title-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "center center" "left right";
+  row-gap: 3em;
+  padding-bottom: 2em;
+  margin-bottom: 2em;
+  border-bottom: 1px dashed var(--background-modifier-border);
+}
+.fountain-title-center { grid-area: center; text-align: center; }
+.fountain-title-left { grid-area: left; white-space: pre-line; }
+.fountain-title-right { grid-area: right; text-align: right; white-space: pre-line; }
+.fountain-title-center p { margin-top: 1em; white-space: pre-line; }
+.fountain-block h1.fountain-title { text-transform: uppercase; font-weight: bold; margin-bottom: 1em; }
+.fountain-title-page > div:empty { display: none; }
+
+.fountain-block h3.fountain-scene-heading { font-weight: bold; margin: 1.25em 0; display: flex; gap: 2ch; }
+.fountain-scene-text { flex: 1; }
+.fountain-scene-number { font-weight: normal; }
+
+.fountain-block p.fountain-action { margin-bottom: 1.25em; white-space: pre-wrap; }
+.fountain-block p.fountain-list-item { margin-bottom: 0.25em; }
+
+.fountain-dialogue { margin-bottom: 1.25em; }
+.fountain-block p.fountain-character { text-align: center; text-transform: uppercase; }
+.fountain-block p.fountain-parenthetical { margin-left: 16ch; max-width: 29ch; }
+.fountain-block p.fountain-dialogue-text { margin-left: 10ch; max-width: 35ch; }
+
+.fountain-dual-dialogue { display: flex; gap: 2ch; margin-bottom: 1.25em; }
+.fountain-dual-dialogue .fountain-dialogue { flex: 1; min-width: 0; margin-bottom: 0; }
+.fountain-dual-dialogue p.fountain-parenthetical { margin-left: 4ch; max-width: none; }
+.fountain-dual-dialogue p.fountain-dialogue-text { margin-left: 0; max-width: none; }
+
+.fountain-block p.fountain-transition { text-align: right; text-transform: uppercase; margin: 1.25em 0; }
+.fountain-block p.fountain-centered { text-align: center; margin-bottom: 1.25em; }
+.fountain-block p.fountain-lyrics { font-style: italic; margin-left: 10ch; margin-bottom: 1.25em; }
+.fountain-block hr.fountain-page-break { border: none; border-top: 1px dashed var(--background-modifier-border); margin: 2em 0; }
+
+.fountain-section { font-family: var(--font-interface); color: var(--text-faint); font-weight: 600; margin: 1.5em 0 0.5em; }
+.fountain-block p.fountain-synopsis { font-family: var(--font-interface); color: var(--text-muted); font-style: italic; margin-bottom: 1em; }
+.fountain-block .fountain-note {
+  color: var(--text-accent);
+  background-color: var(--background-modifier-hover);
+  border-radius: var(--radius-s, 4px);
+  padding: 0 0.3ch;
+}
+.fountain-block p.fountain-note { margin-bottom: 1.25em; }
+.fountain-block p.fountain-error-message { color: var(--text-error); margin-bottom: 0.5em; }
+.fountain-block p.fountain-empty { color: var(--text-faint); font-style: italic; }
+
+/* Fountain Tools dialogs */
+.fountain-tools-issues { max-height: 50vh; overflow-y: auto; font-size: var(--font-ui-small); }
+.fountain-tools-issues > div { padding: 4px 0; border-bottom: 1px solid var(--background-modifier-border); }
+.fountain-tools-issues code { display: block; color: var(--text-muted); white-space: pre-wrap; }
+.fountain-tools-bad { color: var(--text-error); }
+.fountain-tools-warn { color: var(--text-warning); }
+.fountain-tools-ok { color: var(--text-success); }
+.fountain-tools-muted { color: var(--text-muted); font-size: var(--font-ui-small); }

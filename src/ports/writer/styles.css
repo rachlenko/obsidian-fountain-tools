@@ -1,0 +1,184 @@
+/* "writer" port: features from the Fountain plugin by Bjoern Grundmann (MIT). */
+
+/* Note kinds, in the script editor, in ```fountain blocks while editing, and in drawn blocks. */
+.writer-note-todo {
+  color: var(--text-muted);
+  font-style: italic;
+  background-image: linear-gradient(transparent 70%, rgba(var(--color-yellow-rgb), 0.45) 70%);
+}
+.writer-note-plus {
+  color: var(--color-green);
+}
+.writer-note-minus {
+  color: var(--color-red);
+  text-decoration: line-through;
+}
+.writer-note-margin {
+  color: var(--text-accent);
+  font-style: normal;
+  background: rgba(var(--color-accent-rgb), 0.12);
+  border-radius: 3px;
+}
+/* In drawn blocks the margin mark shows in the margin, so not inline too. */
+.fountain-block .fountain-note.writer-note-margin {
+  display: none;
+}
+
+/* Margin marks in reading view. */
+.writer-margin-line::after,
+.writer-margin-mark {
+  float: right;
+  margin-left: 1ch;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: 0.75em;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-right: 2px solid var(--text-accent);
+  padding-right: 4px;
+}
+.writer-margin-line::after {
+  content: attr(data-writer-margin);
+}
+
+/* Rehearsal blackout: hold the mouse button down on a line to peek. */
+.writer-blackout {
+  background-color: var(--text-normal);
+  color: transparent !important;
+  border-radius: 2px;
+  user-select: none;
+}
+.writer-blackout * {
+  color: transparent !important;
+}
+.writer-blackout:active,
+.writer-blackout:active * {
+  background-color: transparent;
+  color: var(--text-normal) !important;
+}
+
+/* The # boneyard section, hidden in reading view. */
+.writer-boneyard-hidden {
+  display: none !important;
+}
+body.writer-hide-boneyard .fountain-block .writer-boneyard {
+  display: none;
+}
+
+/* Filter dialogs. */
+.writer-muted {
+  color: var(--text-muted);
+}
+.writer-filter-body {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.writer-tree-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: 2px 0 2px calc(var(--writer-indent, 0) * 1.5em);
+  cursor: pointer;
+}
+.writer-tree-section {
+  font-weight: var(--font-semibold);
+}
+
+/* To-do list and snippets. */
+.writer-todo-scene {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.writer-snippet-preview {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: var(--font-ui-small);
+}
+
+/* Index cards. */
+.writer-cards-view {
+  padding: var(--size-4-3);
+}
+.writer-cards-header {
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--size-4-2);
+}
+.writer-cards-section {
+  margin: var(--size-4-4) 0 var(--size-4-2);
+  padding: 4px 6px;
+  font-weight: var(--font-bold);
+  border-bottom: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+}
+.writer-cards-depth-2 {
+  margin-left: 1em;
+  font-weight: var(--font-semibold);
+}
+.writer-cards-depth-3,
+.writer-cards-depth-4 {
+  margin-left: 2em;
+  font-weight: var(--font-medium);
+}
+.writer-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--size-4-3);
+}
+.writer-card {
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-top: 3px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  padding: var(--size-4-2) var(--size-4-3);
+  min-height: 90px;
+  cursor: pointer;
+  font-size: var(--font-ui-small);
+}
+.writer-card:hover {
+  border-color: var(--interactive-accent);
+}
+.writer-card-title {
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.writer-card-number {
+  color: var(--text-accent);
+  margin-right: 0.5em;
+}
+.writer-card-synopsis {
+  font-style: italic;
+}
+.writer-card-preview {
+  color: var(--text-muted);
+}
+.writer-card-todo {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-style: italic;
+  background-image: linear-gradient(transparent 70%, rgba(var(--color-yellow-rgb), 0.45) 70%);
+}
+.writer-card-todo:hover {
+  color: var(--text-normal);
+}
+.writer-cards-end {
+  margin-top: var(--size-4-4);
+  padding: var(--size-4-2);
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-faint);
+  text-align: center;
+  font-size: var(--font-ui-smaller);
+}
+.writer-cards-view .is-dragging {
+  opacity: 0.4;
+}
+.writer-cards-view .is-drop-target {
+  box-shadow: -3px 0 0 var(--interactive-accent);
+}
+.writer-cards-section.is-drop-target,
+.writer-cards-end.is-drop-target {
+  box-shadow: 0 3px 0 var(--interactive-accent);
+}

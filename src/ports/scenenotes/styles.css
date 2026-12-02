@@ -1,0 +1,41 @@
+/* Scene notes → Fountain outline (port of "Scene Notes to Fountain" by Michael Lip, MIT). */
+.scenenotes-modal .scenenotes-notes {
+  max-height: 40vh;
+  overflow-y: auto;
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: 0 var(--size-4-2);
+}
+
+.scenenotes-modal .scenenotes-status,
+.scenenotes-modal .scenenotes-empty {
+  color: var(--text-muted);
+}
+
+.scenenotes-modal .scenenotes-errors {
+  color: var(--text-error);
+}
+
+.scenenotes-modal .scenenotes-text {
+  max-height: 30vh;
+  overflow: auto;
+  padding: var(--size-4-2);
+  background-color: var(--background-secondary);
+  border-radius: var(--radius-s);
+  font-family: var(--font-monospace);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.scenenotes-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+  margin-top: var(--size-4-1);
+}
+
+.scenenotes-group {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
