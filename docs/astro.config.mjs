@@ -20,7 +20,7 @@ export default defineConfig({
         { label: "Getting started", items: ["install", "setting-up"] },
         {
           label: "Writing",
-          items: ["editor", "outline-and-report", "runtime", "scenes", "story-outline", "linked-notes", "focus", "table-read"],
+          items: ["editor", "outline-and-report", "runtime", "scenes", "story-outline", "linked-notes", "focus", "table-read", "storyboard"],
         },
         {
           label: "Rewriting",

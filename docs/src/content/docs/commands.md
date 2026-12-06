@@ -119,3 +119,16 @@ You can give any command a hotkey in **Settings → Hotkeys**, or add it to the 
 | Command | More options menu |
 |---|---|
 | Export to PDF | – |
+
+## Storyboard
+
+These work on notes with a `fountain` code block as well as on scripts. See [Storyboard](../storyboard/).
+
+| Command | More options menu |
+|---|---|
+| New storyboard | – |
+| Generate storyboard | – |
+| Render storyboard video | – |
+| Stop storyboard render | – |
+| Insert storyboard shot | – |
+| Insert storyboard characters and setting | – |
