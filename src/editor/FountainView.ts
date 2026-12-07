@@ -143,7 +143,7 @@ export class FountainView extends TextFileView {
       evt.preventDefault();
       this.toggleReading();
     });
-    this.addAction("file-down", "Export to PDF", () => host.exportPdf(this));
+    this.addAction("file-down", "Export…", () => host.exportPdf(this));
     this.contentEl.addClass("fountain-stage-view");
     this.contentEl.toggleClass("is-readable-line-width", readableLineLength(this.app));
     this.stripsEl = this.contentEl.createDiv({ cls: "fountain-stage-strips" });

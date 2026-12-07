@@ -3,7 +3,7 @@ title: "Exporting to PDF"
 description: "Exporting a script to PDF: the export dialog, house styles and the Style key."
 ---
 
-Run **Export to PDF** from the command palette, a script's file menu, or the button at the top of an open script. A dialog asks for:
+Run **Export…** from the command palette, a script's file menu, or the button at the top of an open script. A dialog asks for:
 
 - **Style:** the house style. Page size and margins are part of the style: Modern Play Format and Samuel French are US Letter, APT is A4. For another size, make a style of your own (below) with `"page": { "size": "A4" }`.
 - **Watermark:** text printed faintly and diagonally across every page, such as DRAFT or a theatre's name. Leave it blank for none.
@@ -12,6 +12,8 @@ Run **Export to PDF** from the command palette, a script's file menu, or the but
 - **Append linked notes:** adds the notes the script links to after it. Shown only for a script with links. See [Linked notes](../linked-notes/).
 
 The dialog remembers your choices for next time. The PDF is saved next to the script with the same name, replacing any earlier export, and opens in a new tab.
+
+**Format** offers **Storyboard JSON (cartoon_studio)** besides PDF. It writes the script's storyboard tags to `<script>.storyboard.json` (in the storyboard folder, if one is set), the same file **Generate storyboard** writes, for cartoon_studio to render with `uv run studio.py story --storyboard "<path>"`.
 
 To give a script a style, add a `Style:` line to its title page. It's never printed. Nor is a `Framework:` line, which names the framework the beat map marks.
 

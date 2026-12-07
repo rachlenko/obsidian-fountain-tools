@@ -303,7 +303,7 @@ export default class FountainStagePlugin extends Plugin {
         if (!(file instanceof TFile) || file.extension !== FOUNTAIN_EXTENSION) return;
         menu.addItem((item) =>
           item
-            .setTitle("Export to PDF")
+            .setTitle("Export…")
             .setIcon("file-down")
             .onClick(() => void this.exportPdf(file)),
         );
@@ -438,7 +438,7 @@ export default class FountainStagePlugin extends Plugin {
         { id: "table-read", name: "Start table read", icon: "volume-2", menu: "focus", run: (view) => void this.tableReads.start(view) },
 
         // Export. The file's own menu has it, so not this one.
-        { id: "export-pdf", name: "Export to PDF", icon: "file-down", appliesTo: (view) => !!view.file, run: (view) => view.file && void this.exportPdf(view.file) },
+        { id: "export-pdf", name: "Export…", icon: "file-down", appliesTo: (view) => !!view.file, run: (view) => view.file && void this.exportPdf(view.file) },
       ],
     };
   }

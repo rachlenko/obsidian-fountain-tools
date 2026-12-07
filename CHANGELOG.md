@@ -10,6 +10,10 @@ Add new entries under **Unreleased** as you work on `dev`, grouped as Added, Cha
 ### Added
 - Storyboard generation: write shots in a script with storyboard tags (`[[@shot]]`, `[[@char]]`, `[[@set]]`, `[[@light]]`, `[[@motion]]`, `[[@camera]]`, `[[@sound]]`, `[[@image]]`, `[[@title]]`; Russian keys too), then **Generate storyboard** (command, ribbon and header button, file menu) saves `<script>.storyboard.json` in cartoon_studio's format. **Insert storyboard shot** and **Insert storyboard characters and setting** put templates in. A **Storyboard folder** setting picks where it's saved. **New storyboard** creates a storyboard script with every tag shown.
 - **Render storyboard video** (computer only): saves the storyboard, runs cartoon_studio's `studio.py story --storyboard` on it, shows progress shot by shot and says when the video is ready (click to play). Settings: **cartoon_studio folder**, **Render command**, **Style**. **Stop storyboard render** stops it.
+- A **Format** choice in the export dialog: PDF, or **Storyboard JSON (cartoon_studio)**, the file `studio.py story --storyboard` renders. The dialog remembers the format; a frozen draft still exports only a PDF.
+
+### Changed
+- **Export to PDF** is now **Export…** (command, file menu and header button), as it exports more than PDFs. Its command id is unchanged, so hotkeys still work.
 
 ## [2.0.1] - 2026-12-02
 

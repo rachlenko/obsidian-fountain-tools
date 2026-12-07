@@ -355,7 +355,7 @@ A frozen draft appends the notes as they were when it was frozen, from the `- Li
 
 ## Exporting to PDF
 
-Run **Export to PDF** from the command palette, a script's file menu, or the button at the top of an open script. A dialog asks for:
+Run **Export…** from the command palette, a script's file menu, or the button at the top of an open script. A dialog asks for:
 
 - **Style:** the house style. Page size and margins are part of the style: Modern Play Format and Samuel French are US Letter, APT is A4. For another size, make a style of your own (below) with `"page": { "size": "A4" }`.
 - **Watermark:** text printed faintly and diagonally across every page, such as DRAFT or a theatre's name. Leave it blank for none.
@@ -513,7 +513,7 @@ Layout:
 | `src/fountain/stage.ts`, `src/onStage.ts`, `src/fountain/checks/entrances.ts` | Who's on stage: finding entrances and exits, the status bar and command, and the Entrances and exits check |
 | `src/fountain/cast.ts` | The smallest cast and sharing out the parts |
 | `src/fountain/breakdown.ts`, `src/breakdownCommand.ts` | Writing the cast list and scene breakdown, and the command |
-| `src/export.ts` | Export to PDF in Obsidian: the export dialog and saving the PDF |
+| `src/export.ts` | Export in Obsidian: the export dialog (PDF or a port's format) and saving the PDF |
 | `src/pdf/style.ts` | The `PlayStyle` type: every setting a house style controls |
 | `src/pdf/styles/` | The built-in styles |
 | `src/pdf/layout.ts` | Turns a parsed script into pages, ported from fountain2pdf's engine |
