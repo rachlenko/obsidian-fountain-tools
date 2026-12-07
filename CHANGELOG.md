@@ -7,6 +7,12 @@ Add new entries under **Unreleased** as you work on `dev`, grouped as Added, Cha
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-07
+
+### Added
+- Help with storyboard tags while writing, in `.fountain` files and ```` ```fountain ```` blocks: `[[@` completes the tags (with what each does and an example), then character names, then a character's outfits, hairstyles or makeup; tags are coloured by what they do, and a tag with a mistake is underlined in red, with the reason on hover.
+- Cast notes: **New cast character** makes a note in the **Cast folder** with a character's look, usual outfit, hairstyle and makeup, and other ones by name. **Render character sheets** draws the character once (beside the note) and each other look as a change to that picture; shots with the character are drawn from those sheets, so they look the same throughout. `[[@wear]]`, `[[@hair]]` and `[[@makeup]]` (`@одежда`, `@причёска`, `@грим`) change a character's look for the script, a scene or a shot.
+
 ## [2.1.0] - 2026-12-07
 
 ### Added
