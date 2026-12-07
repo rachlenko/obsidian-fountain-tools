@@ -7,6 +7,8 @@ Add new entries under **Unreleased** as you work on `dev`, grouped as Added, Cha
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-07
+
 ### Added
 - Storyboard generation: write shots in a script with storyboard tags (`[[@shot]]`, `[[@char]]`, `[[@set]]`, `[[@light]]`, `[[@motion]]`, `[[@camera]]`, `[[@sound]]`, `[[@image]]`, `[[@title]]`; Russian keys too), then **Generate storyboard** (command, ribbon and header button, file menu) saves `<script>.storyboard.json` in cartoon_studio's format. **Insert storyboard shot** and **Insert storyboard characters and setting** put templates in. A **Storyboard folder** setting picks where it's saved. **New storyboard** creates a storyboard script with every tag shown.
 - **Render storyboard video** (computer only): saves the storyboard, runs cartoon_studio's `studio.py story --storyboard` on it, shows progress shot by shot and says when the video is ready (click to play). Settings: **cartoon_studio folder**, **Render command**, **Style**. **Stop storyboard render** stops it.
