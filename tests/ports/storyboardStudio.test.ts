@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_COMMAND, readStudioLine, splitCommand, studioCommand } from "../../src/ports/storyboard/studio";
 import { newStoryboardScript } from "../../src/ports/storyboard/storyboard";
 import { buildStoryboard } from "../../src/ports/storyboard/storyboard";
+import { makePortHost, portExportFormats } from "../../src/ports/host";
 
 describe("splitCommand", () => {
   it("keeps quoted words together", () => {
@@ -61,5 +62,14 @@ describe("newStoryboardScript", () => {
     expect(board.title).toBe("Robots");
     expect(board.shots.length).toBeGreaterThan(0);
     expect(warnings).toEqual([]);
+  });
+});
+
+describe("export formats", () => {
+  it("offers a port's format in the export dialog", () => {
+    const host = makePortHost({ app: {} as never, plugin: {} as never, library: {} as never, settings: () => ({}) as never, save: async () => {} });
+    const format = { id: "test-format", name: "Test", description: "", run: async () => {} };
+    host.addExportFormat(format);
+    expect(portExportFormats).toContain(format);
   });
 });

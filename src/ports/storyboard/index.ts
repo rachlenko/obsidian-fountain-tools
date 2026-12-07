@@ -162,6 +162,12 @@ export function register(host: PortHost): void {
     if (script) void render(script.file, script.text);
     else new Notice(NOT_A_SCRIPT);
   });
+  host.addExportFormat({
+    id: NAME,
+    name: "Storyboard JSON (cartoon_studio)",
+    description: "The shots as <script>.storyboard.json, the file cartoon_studio renders with studio.py story --storyboard. Saved in the storyboard folder (Settings → Storyboard).",
+    run: (file, source) => generate(file, source),
+  });
   plugin.addCommand({ id: `${NAME}-new`, name: "New storyboard", icon: "file-plus", callback: () => void newStoryboard() });
   plugin.addCommand({ id: `${NAME}-generate`, name: "Generate storyboard", icon: ICON, checkCallback: inFront(generate) });
   plugin.addCommand({ id: `${NAME}-render`, name: "Render storyboard video", icon: RENDER_ICON, checkCallback: inFront(render) });

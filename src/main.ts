@@ -46,7 +46,7 @@ import type { LinkHost } from "./editor/links";
 import { followRename, resolveTarget } from "./linkedNotes";
 import { offerSetUp, setUpPlay } from "./setupCommand";
 import { FountainTools } from "./tools/feature";
-import { makePortHost } from "./ports/host";
+import { makePortHost, portExportFormats } from "./ports/host";
 import { registerPorts } from "./ports";
 
 /** How long after you stop typing the tint on changed lines catches up. */
@@ -443,11 +443,11 @@ export default class FountainStagePlugin extends Plugin {
     };
   }
 
-  /** Exports a script, using unsaved changes if it's open. */
-  private async exportPdf(file: TFile): Promise<void> {
+  /** Exports a script, using unsaved changes if it's open; a frozen draft only as a PDF. */
+  private async exportPdf(file: TFile, formats = portExportFormats): Promise<void> {
     const open = this.scriptViews().find((view) => view.file?.path === file.path);
     const source = open ? open.getViewData() : await this.app.vault.read(file);
-    await exportScript(this.app, this.library, file, source, this.settings.export, (choices) => {
+    await exportScript(this.app, this.library, file, source, formats, this.settings.export, (choices) => {
       this.settings.export = choices;
       // Nothing else depends on these, so there's nothing to refresh.
       void this.saveData(this.settings);
@@ -463,7 +463,7 @@ export default class FountainStagePlugin extends Plugin {
   }
 
   private freezeDraft(view: FountainView): void {
-    freezeDraft(this.app, view, this.draftsFolder(), (file) => void this.exportPdf(file));
+    freezeDraft(this.app, view, this.draftsFolder(), (file) => void this.exportPdf(file, []));
   }
 
   /** The drafts folder, or the default if the setting is blank. */

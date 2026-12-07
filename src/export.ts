@@ -1,7 +1,7 @@
 /**
- * Exporting a script to PDF from Obsidian: the export dialog (style,
- * watermark, notes, synopses and linked notes), laying out, and saving the
- * PDF beside the script.
+ * Exporting a script from Obsidian: the export dialog (format; for a PDF,
+ * style, watermark, notes, synopses and linked notes), laying out, and saving
+ * the PDF beside the script. Other formats come from ports (see ports/host.ts).
  */
 
 import { type App, FileView, Modal, normalizePath, Notice, Setting, TFile } from "obsidian";
@@ -12,6 +12,9 @@ import type { LayoutOptions } from "./pdf/layout";
 import { buildPdf } from "./pdf/render";
 import type { PlayStyle } from "./pdf/style";
 import { findStyle } from "./pdf/styles";
+import type { ExportFormat } from "./ports/host";
+
+const PDF = "pdf";
 
 class ExportModal extends Modal {
   private readonly choices: ExportChoices;
@@ -20,6 +23,8 @@ class ExportModal extends Modal {
   constructor(
     app: App,
     private readonly fileName: string,
+    /** Formats besides PDF. */
+    private readonly formats: readonly ExportFormat[],
     private readonly styles: readonly PlayStyle[],
     initial: PlayStyle,
     remembered: ExportChoices,
@@ -31,15 +36,36 @@ class ExportModal extends Modal {
   ) {
     super(app);
     this.style = initial;
-    this.choices = { ...remembered, style: initial.id };
+    const format = formats.some((f) => f.id === remembered.format) ? remembered.format : PDF;
+    this.choices = { ...remembered, format, style: initial.id };
   }
 
   onOpen(): void {
     const { contentEl } = this;
-    this.setTitle(`Export ${this.fileName} to PDF`);
     contentEl.addClass("fountain-stage-export");
 
-    const styleSetting = new Setting(contentEl).setName("Style");
+    const formatSetting = new Setting(contentEl).setName("Format");
+    // The PDF's own settings, hidden while another format is chosen.
+    const pdfEl = contentEl.createDiv();
+    const showFormat = () => {
+      const other = this.formats.find((f) => f.id === this.choices.format);
+      this.setTitle(`Export ${this.fileName} to ${other ? other.name : "PDF"}`);
+      formatSetting.setDesc(other ? other.description : "A paginated PDF in a house style, saved beside the script.");
+      pdfEl.toggle(!other);
+    };
+    if (this.formats.length > 0) {
+      formatSetting.addDropdown((dropdown) => {
+        dropdown.addOption(PDF, "PDF");
+        for (const format of this.formats) dropdown.addOption(format.id, format.name);
+        dropdown.setValue(this.choices.format);
+        dropdown.onChange((value) => {
+          this.choices.format = value;
+          showFormat();
+        });
+      });
+    } else formatSetting.settingEl.hide();
+
+    const styleSetting = new Setting(pdfEl).setName("Style");
     const describe = () => {
       styleSetting.descEl.empty();
       styleSetting.descEl.createDiv({ text: this.style.description });
@@ -56,7 +82,7 @@ class ExportModal extends Modal {
     });
     describe();
 
-    new Setting(contentEl)
+    new Setting(pdfEl)
       .setName("Watermark")
       .setDesc("Printed faintly across every page, such as DRAFT. Leave it blank for none.")
       .addText((text) =>
@@ -66,12 +92,12 @@ class ExportModal extends Modal {
           .onChange((value) => (this.choices.watermark = value)),
       );
 
-    new Setting(contentEl)
+    new Setting(pdfEl)
       .setName("Include notes")
       .setDesc("Print [[notes]] in grey, in square brackets, where they're written.")
       .addToggle((toggle) => toggle.setValue(this.choices.notes).onChange((value) => (this.choices.notes = value)));
 
-    new Setting(contentEl)
+    new Setting(pdfEl)
       .setName("Include synopses")
       .setDesc("Print = synopsis lines in grey, where they're written.")
       .addToggle((toggle) => toggle.setValue(this.choices.synopses).onChange((value) => (this.choices.synopses = value)));
@@ -83,11 +109,12 @@ class ExportModal extends Modal {
           : this.appendable === 1
             ? "the note the script links to"
             : `the ${this.appendable} notes the script links to`;
-      new Setting(contentEl)
+      new Setting(pdfEl)
         .setName("Append linked notes")
         .setDesc(`Add ${which} after the script, each under its title.`)
         .addToggle((toggle) => toggle.setValue(this.choices.appendix).onChange((value) => (this.choices.appendix = value)));
     }
+    showFormat();
 
     new Setting(contentEl)
       .addButton((button) => button.setButtonText("Cancel").onClick(() => this.close()))
@@ -118,13 +145,15 @@ class ExportModal extends Modal {
 
 /**
  * Opens the export dialog for a script, starting in the style its `Style:`
- * title-page key names, or else the one chosen last time.
+ * title-page key names, or else the one chosen last time. `formats` are
+ * offered besides PDF, starting in the one chosen last time.
  */
 export async function exportScript(
   app: App,
   library: Library,
   file: TFile,
   source: string,
+  formats: readonly ExportFormat[],
   remembered: ExportChoices,
   remember: (choices: ExportChoices) => void,
 ): Promise<void> {
@@ -145,8 +174,16 @@ export async function exportScript(
       : undefined;
 
   const appendable = appendableNotes(app, file, source);
-  new ExportModal(app, file.basename, styles, initial, remembered, note, appendable, (style, choices) => {
+  new ExportModal(app, file.basename, formats, styles, initial, remembered, note, appendable, (style, choices) => {
     remember(choices);
+    const other = formats.find((f) => f.id === choices.format);
+    if (other) {
+      other.run(file, source).catch((error: unknown) => {
+        console.error(`[fountain-stage] ${other.name} export failed`, error);
+        new Notice(`Couldn't export ${file.name}: ${error instanceof Error ? error.message : String(error)}`);
+      });
+      return;
+    }
     const options = { watermark: choices.watermark, notes: choices.notes, synopses: choices.synopses };
     void (async () => {
       const appendix = choices.appendix && appendable !== 0 ? await buildAppendix(app, await notesToAppend(app, file, source)) : undefined;

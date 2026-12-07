@@ -5,8 +5,18 @@
  * src/ports/<name>/styles.css (appended to styles.css by the build).
  */
 
-import type { App, Plugin, SettingDefinitionItem } from "obsidian";
+import type { App, Plugin, SettingDefinitionItem, TFile } from "obsidian";
 import type { FountainStageSettings, Library } from "../library";
+
+/** A format the export dialog offers besides PDF. */
+export interface ExportFormat {
+  id: string;
+  /** Shown in the dialog's Format list. */
+  name: string;
+  description: string;
+  /** Exports the script; `source` is its text, unsaved edits included. Says itself what it did. */
+  run: (file: TFile, source: string) => Promise<unknown>;
+}
 
 export interface PortHost {
   app: App;
@@ -26,13 +36,18 @@ export interface PortHost {
    * draw controls in `render` (not `control`, whose keys belong to the main tab).
    */
   addSettingsSection: (section: SettingDefinitionItem) => void;
+  /** Adds a format to the export dialog, after PDF. */
+  addExportFormat: (format: ExportFormat) => void;
 }
 
 /** Groups the ports added, read by the settings tab. */
 export const portSettingSections: SettingDefinitionItem[] = [];
 
+/** Formats the ports added, offered by the export dialog. */
+export const portExportFormats: ExportFormat[] = [];
+
 /** Builds a host over the plugin's settings object, keeping each port's settings in `settings.ports`. */
-export function makePortHost(base: Omit<PortHost, "portSettings" | "addSettingsSection">): PortHost {
+export function makePortHost(base: Omit<PortHost, "portSettings" | "addSettingsSection" | "addExportFormat">): PortHost {
   return {
     ...base,
     portSettings<T extends object>(name: string, defaults: T): T {
@@ -44,5 +59,6 @@ export function makePortHost(base: Omit<PortHost, "portSettings" | "addSettingsS
       return merged;
     },
     addSettingsSection: (section) => portSettingSections.push(section),
+    addExportFormat: (format) => portExportFormats.push(format),
   };
 }

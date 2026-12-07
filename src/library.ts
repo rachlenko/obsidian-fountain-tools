@@ -106,6 +106,8 @@ export const DEFAULT_TOOLS: ToolsSettings = {
 
 /** What the export dialog asks, remembered for next time. */
 export interface ExportChoices {
+  /** "pdf", or the id of a format a port added (see ports/host.ts). */
+  format: string;
   /** The id of the style last chosen. A script's `Style:` key comes first. */
   style: string;
   /** Text across every page, or blank for none. */
@@ -136,7 +138,7 @@ export const DEFAULT_SETTINGS: FountainStageSettings = {
   sprintMinutes: 25,
   tableRead: DEFAULT_TABLE_READ,
   castSize: 0,
-  export: { style: "russian", watermark: "", notes: false, synopses: false, appendix: false },
+  export: { format: "pdf", style: "russian", watermark: "", notes: false, synopses: false, appendix: false },
   actionDepth: DEFAULT_ACTION_DEPTH,
   beatNotesFolder: "Notes",
   frameworksFolder: "Fountain Tools/Frameworks",
@@ -239,6 +241,7 @@ function readExportChoices(saved: unknown): ExportChoices {
   const s = (typeof saved === "object" && saved !== null ? saved : {}) as Record<string, unknown>;
   const d = DEFAULT_SETTINGS.export;
   return {
+    format: typeof s.format === "string" ? s.format : d.format,
     style: typeof s.style === "string" ? s.style : d.style,
     watermark: typeof s.watermark === "string" ? s.watermark : d.watermark,
     notes: typeof s.notes === "boolean" ? s.notes : d.notes,

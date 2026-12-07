@@ -365,6 +365,8 @@ Run **Export to PDF** from the command palette, a script's file menu, or the but
 
 The dialog remembers your choices for next time. The PDF is saved next to the script with the same name, replacing any earlier export, and opens in a new tab.
 
+**Format** offers **Storyboard JSON (cartoon_studio)** besides PDF. It writes the script's storyboard tags to `<script>.storyboard.json` (in the storyboard folder, if one is set), the same file **Generate storyboard** writes, for cartoon_studio to render with `uv run studio.py story --storyboard "<path>"`.
+
 To give a script a style, add a `Style:` line to its title page. It's never printed. Nor is a `Framework:` line, which names the framework the beat map marks.
 
 ```
@@ -545,7 +547,8 @@ To cut a release:
 
 ## License
 
-[MIT](LICENSE)## Install
+[MIT](LICENSE)
+## Install
 
 Fountain Tools needs Obsidian 1.13 or later, on desktop or mobile.
 
