@@ -3,6 +3,9 @@
  * save them as the storyboard.json cartoon_studio renders, and, on the desktop,
  * run studio.py on it and say when the video is ready (render.ts).
  * Works on .fountain files and on notes with a ```fountain block.
+ * Characters can be kept in cast notes (cast.ts), drawn once as character
+ * sheets and drawn from those in every shot. While writing, tags complete
+ * after `[[@` and are coloured, or underlined with what's wrong (editor.ts).
  */
 
 import { FileSystemAdapter, MarkdownView, Notice, TFile, debounce, normalizePath, type Setting, type View, type WorkspaceLeaf } from "obsidian";
@@ -10,9 +13,11 @@ import { FountainView } from "../../editor/FountainView";
 import { FOUNTAIN_EXTENSION, freeScriptPath } from "../../files";
 import { extractFountain } from "../../tools/source";
 import type { PortHost } from "../host";
+import { CastLibrary, sheetsBoard } from "./castVault";
+import { TagSuggest, tagCompletionSource, tagMarksExtension } from "./editor";
 import { StoryboardRenderer, canRender } from "./render";
 import { buildStoryboard, newStoryboardScript, storyboardPath, type Storyboard } from "./storyboard";
-import { DEFAULT_COMMAND } from "./studio";
+import { DEFAULT_COMMAND, sheetsCommand } from "./studio";
 
 export const NAME = "storyboard";
 
@@ -25,9 +30,11 @@ export interface StoryboardSettings {
   command: string;
   /** cartoon_studio style preset, such as cartoon or retro_comic; blank for its default. */
   style: string;
+  /** Vault folder of cast notes, one per character. */
+  castFolder: string;
 }
 
-const DEFAULTS: StoryboardSettings = { folder: "", studioFolder: "", command: DEFAULT_COMMAND, style: "" };
+const DEFAULTS: StoryboardSettings = { folder: "", studioFolder: "", command: DEFAULT_COMMAND, style: "", castFolder: "Cast" };
 const ICON = "clapperboard";
 const RENDER_ICON = "film";
 const NOT_A_SCRIPT = "Open a .fountain file or a note with a ```fountain block to make a storyboard of.";
@@ -55,6 +62,18 @@ export function register(host: PortHost): void {
   const renderer = new StoryboardRenderer();
   plugin.register(() => renderer.stopAll());
 
+  const castLibrary = new CastLibrary(app, () => settings.castFolder.trim().replace(/^\/+|\/+$/g, ""));
+  const cast = () => castLibrary.members();
+  plugin.registerEvent(app.metadataCache.on("changed", (file) => castLibrary.isCastNote(file) && castLibrary.invalidate()));
+  plugin.registerEvent(app.vault.on("delete", () => castLibrary.invalidate()));
+  plugin.registerEvent(app.vault.on("rename", () => castLibrary.invalidate()));
+  app.workspace.onLayoutReady(() => castLibrary.invalidate());
+
+  // Help with tags while writing: in notes' ```fountain blocks and in .fountain files.
+  plugin.registerEditorExtension(tagMarksExtension(cast, false));
+  plugin.registerEditorSuggest(new TagSuggest(app, cast));
+  host.addScriptEditor(tagMarksExtension(cast, true), tagCompletionSource(cast));
+
   /** Whether the button renders a video (desktop, studio folder set) or only writes the JSON. */
   const renders = () => canRender() && settings.studioFolder.trim() !== "";
 
@@ -75,7 +94,7 @@ export function register(host: PortHost): void {
       new Notice(NOT_A_SCRIPT);
       return null;
     }
-    const { board, warnings } = buildStoryboard(source.text, file.basename);
+    const { board, warnings } = buildStoryboard(source.text, file.basename, cast());
     for (const warning of warnings) console.warn(`[fountain-tools] storyboard of ${file.path}: ${warning}`);
     if (board.shots.length === 0) {
       new Notice(`No storyboard written. ${warnings.join(" ")}`, 10000);
@@ -100,6 +119,24 @@ export function register(host: PortHost): void {
     return { path, board };
   };
 
+  /** The vault's folder on disk, if studio.py can be run here; or null after saying why not. */
+  const studioReady = (): FileSystemAdapter | null => {
+    if (!canRender()) {
+      new Notice("Rendering runs studio.py, so it works only in Obsidian on a computer.");
+      return null;
+    }
+    if (!settings.studioFolder.trim()) {
+      new Notice("Set the cartoon_studio folder in Settings → Fountain Tools → Storyboard to render.", 10000);
+      return null;
+    }
+    const adapter = app.vault.adapter;
+    if (!(adapter instanceof FileSystemAdapter)) {
+      new Notice("Can't find this vault's folder on disk to hand the storyboard to studio.py.");
+      return null;
+    }
+    return adapter;
+  };
+
   /** Writes the storyboard.json, then runs studio.py on it. */
   const render = async (file: TFile, content: string) => {
     if (!canRender()) {
@@ -107,15 +144,8 @@ export function register(host: PortHost): void {
       await generate(file, content);
       return;
     }
-    if (!settings.studioFolder.trim()) {
-      new Notice("Set the cartoon_studio folder in Settings → Fountain Tools → Storyboard to render videos.", 10000);
-      return;
-    }
-    const adapter = app.vault.adapter;
-    if (!(adapter instanceof FileSystemAdapter)) {
-      new Notice("Can't find this vault's folder on disk to hand the storyboard to studio.py.");
-      return;
-    }
+    const adapter = studioReady();
+    if (!adapter) return;
     const made = await generate(file, content, true);
     if (!made) return;
     renderer.render({
@@ -124,6 +154,46 @@ export function register(host: PortHost): void {
       command: settings.command,
       style: settings.style,
       title: made.board.title,
+    });
+  };
+
+  /**
+   * Draws character sheets: in a cast note, the character's and one for each
+   * other outfit, hairstyle and makeup; in a script, every look its shots use.
+   */
+  const renderSheets = async (file: TFile, content: string) => {
+    const adapter = studioReady();
+    if (!adapter) return;
+    let path: string;
+    let title: string;
+    if (castLibrary.isCastNote(file)) {
+      const member = castLibrary.memberOf(file);
+      if (!member) {
+        new Notice(`${file.basename} needs a look property to be drawn. See the cast note template (New cast character).`, 10000);
+        return;
+      }
+      path = normalizePath(`${app.vault.configDir}/plugins/${plugin.manifest.id}/sheets/${file.basename}.json`);
+      const folder = path.slice(0, path.lastIndexOf("/"));
+      if (!(await adapter.exists(folder))) await adapter.mkdir(folder);
+      await adapter.write(path, `${JSON.stringify(sheetsBoard(member), null, 2)}\n`);
+      title = member.name;
+    } else {
+      const made = await generate(file, content, true);
+      if (!made) return;
+      if (!made.board.characters) {
+        new Notice("No cast member is in a shot's picture, so there are no sheets to draw. Make cast notes with New cast character.", 10000);
+        return;
+      }
+      path = made.path;
+      title = made.board.title;
+    }
+    renderer.render({
+      storyboard: adapter.getFullPath(path),
+      studioFolder: settings.studioFolder.trim(),
+      command: sheetsCommand(settings.command),
+      style: settings.style,
+      title,
+      sheetsOnly: true,
     });
   };
 
@@ -167,6 +237,20 @@ export function register(host: PortHost): void {
     name: "Storyboard JSON (cartoon_studio)",
     description: "The shots as <script>.storyboard.json, the file cartoon_studio renders with studio.py story --storyboard. Saved in the storyboard folder (Settings → Storyboard).",
     run: (file, source) => generate(file, source),
+  });
+  plugin.addCommand({ id: `${NAME}-new-character`, name: "New cast character", icon: "user-plus", callback: () => castLibrary.newCharacter() });
+  plugin.addCommand({
+    id: `${NAME}-render-sheets`,
+    name: "Render character sheets",
+    icon: "contact",
+    checkCallback: (checking) => {
+      const active = app.workspace.getActiveFile();
+      if (active && castLibrary.isCastNote(active)) {
+        if (!checking) void app.vault.read(active).then((content) => renderSheets(active, content));
+        return true;
+      }
+      return inFront(renderSheets)(checking);
+    },
   });
   plugin.addCommand({ id: `${NAME}-new`, name: "New storyboard", icon: "file-plus", callback: () => void newStoryboard() });
   plugin.addCommand({ id: `${NAME}-generate`, name: "Generate storyboard", icon: ICON, checkCallback: inFront(generate) });
@@ -253,6 +337,21 @@ export function register(host: PortHost): void {
         name: "Storyboard folder",
         desc: "Vault folder for new storyboards and for <script>.storyboard.json. Blank for next to the script.",
         render: textSetting("folder", "Next to the script", (v) => v.trim().replace(/^\/+|\/+$/g, "")),
+      },
+      {
+        name: "Cast folder",
+        desc: "Vault folder of cast notes, one per character, made with New cast character. A cast note's character is drawn the same in every shot, from its character sheet.",
+        render: (setting: Setting) =>
+          setting.addText((c) =>
+            c
+              .setPlaceholder("Cast")
+              .setValue(settings.castFolder)
+              .onChange((v) => {
+                settings.castFolder = v.trim().replace(/^\/+|\/+$/g, "");
+                castLibrary.invalidate();
+                void host.save();
+              }),
+          ),
       },
       {
         name: "cartoon_studio folder",

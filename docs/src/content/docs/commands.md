@@ -132,3 +132,5 @@ These work on notes with a `fountain` code block as well as on scripts. See [Sto
 | Stop storyboard render | – |
 | Insert storyboard shot | – |
 | Insert storyboard characters and setting | – |
+| New cast character | – |
+| Render character sheets | – |

@@ -1,4 +1,4 @@
-import { acceptCompletion, autocompletion, type CompletionContext, type CompletionResult } from "@codemirror/autocomplete";
+import { acceptCompletion, autocompletion, type CompletionContext, type CompletionResult, type CompletionSource } from "@codemirror/autocomplete";
 import { type Extension, Prec } from "@codemirror/state";
 import { keymap } from "@codemirror/view";
 import { characterNames, completeName } from "../fountain/characters";
@@ -29,8 +29,8 @@ function characterCompletions(context: CompletionContext): CompletionResult | nu
   const { state } = context;
   const line = state.doc.lineAt(context.pos);
   const before = line.text.slice(0, context.pos - line.from);
-  // A link's target is a note, not a name.
-  if (LINK_START_RE.test(before)) return null;
+  // A link's target is a note, not a name; a storyboard tag completes its own names.
+  if (LINK_START_RE.test(before) || /\[\[@[^\]]*$/.test(before)) return null;
   const prevBlank = line.number === 1 || state.doc.line(line.number - 1).text.trim() === "";
 
   // Asked for (by Tab on a new block): every name, narrowed by what you
@@ -59,11 +59,12 @@ function characterCompletions(context: CompletionContext): CompletionResult | nu
  * anywhere in a line: in a cue, or a name in a stage direction. Tab on an
  * empty line that starts a block lists every name (see ./cycling). Enter or
  * Tab picks the highlighted name; Escape closes the list. After `[[>`, it
- * completes the names of notes, from `noteNames`, for a link.
+ * completes the names of notes, from `noteNames`, for a link. `more` are
+ * other sources, tried first.
  */
-export function characterCompletion(noteNames: () => string[] = () => []): Extension {
+export function characterCompletion(noteNames: () => string[] = () => [], more: readonly CompletionSource[] = []): Extension {
   return [
-    autocompletion({ override: [linkCompletions(noteNames), characterCompletions], icons: false }),
+    autocompletion({ override: [...more, linkCompletions(noteNames), characterCompletions], icons: false }),
     Prec.highest(keymap.of([{ key: "Tab", run: acceptCompletion }])),
   ];
 }

@@ -1,0 +1,46 @@
+/* Storyboard tags while writing (editor.ts): coloured by what they do, the bad ones underlined; hover for what. */
+.fountain-sb-tag,
+.fountain-stage-view .pw-note .fountain-sb-tag {
+  border-radius: var(--radius-s);
+  cursor: help;
+}
+.fountain-sb-shot,
+.fountain-stage-view .pw-note .fountain-sb-shot {
+  color: var(--color-blue);
+  background-color: rgba(var(--color-blue-rgb), 0.1);
+}
+.fountain-sb-motion,
+.fountain-stage-view .pw-note .fountain-sb-motion {
+  color: var(--color-orange);
+  background-color: rgba(var(--color-orange-rgb), 0.1);
+}
+.fountain-sb-where,
+.fountain-stage-view .pw-note .fountain-sb-where {
+  color: var(--color-green);
+  background-color: rgba(var(--color-green-rgb), 0.1);
+}
+.fountain-sb-who,
+.fountain-stage-view .pw-note .fountain-sb-who {
+  color: var(--color-purple);
+  background-color: rgba(var(--color-purple-rgb), 0.1);
+}
+.fountain-sb-bad,
+.fountain-stage-view .pw-note .fountain-sb-bad {
+  color: var(--text-error);
+  text-decoration: underline wavy var(--text-error);
+  text-underline-offset: 3px;
+}
+
+/* Completion in notes (TagSuggest): the tag, what it does, an example. */
+.fountain-sb-suggest-label {
+  font-family: var(--font-monospace);
+}
+.fountain-sb-suggest-detail {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.fountain-sb-suggest-example {
+  color: var(--text-faint);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}

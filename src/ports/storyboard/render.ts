@@ -18,6 +18,8 @@ export interface RenderOptions {
   command: string;
   style: string;
   title: string;
+  /** Draws the character sheets only (the command is studio.py cast), with no video. */
+  sheetsOnly?: boolean;
 }
 
 /** Whether renders can run here at all. */
@@ -91,6 +93,7 @@ export class StoryboardRenderer {
     let dir = "";
     let final = "";
     let unjoined = false;
+    let sheets = -1;
     let errorLine = "";
     const tail: string[] = [];
     const lines = (onLine: (line: string) => void) => {
@@ -112,6 +115,8 @@ export class StoryboardRenderer {
         dir = event.dir;
         say(`${event.shots} shots, rendering…`);
       } else if (event.kind === "shot") say(`rendering shot ${event.shot} of ${event.shots}…`);
+      else if (event.kind === "sheet") say(`drawing character sheet ${event.sheet} of ${event.sheets}: ${event.what}…`);
+      else if (event.kind === "sheets") sheets = event.drawn;
       else if (event.kind === "final") final = event.path;
       else if (event.kind === "unjoined") unjoined = true;
       else errorLine = event.message;
@@ -138,6 +143,10 @@ export class StoryboardRenderer {
         const notice = new Notice(`✅ Video "${options.title}" is ready: ${final}\nClick to play it.`, 0);
         notice.messageEl.addEventListener("click", () => openInSystem(final));
         notifySystem("Video ready", `${options.title}\n${final}`, () => openInSystem(final));
+        return;
+      }
+      if (code === 0 && sheets >= 0 && options.sheetsOnly) {
+        new Notice(sheets === 0 ? `"${options.title}": every character sheet is already drawn. Delete one to draw it again.` : `✅ "${options.title}": ${sheets} character ${sheets === 1 ? "sheet" : "sheets"} drawn, beside the cast notes.`, 10000);
         return;
       }
       if (code === 0) {

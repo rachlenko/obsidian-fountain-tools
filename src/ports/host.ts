@@ -5,6 +5,8 @@
  * src/ports/<name>/styles.css (appended to styles.css by the build).
  */
 
+import type { CompletionSource } from "@codemirror/autocomplete";
+import type { Extension } from "@codemirror/state";
 import type { App, Plugin, SettingDefinitionItem, TFile } from "obsidian";
 import type { FountainStageSettings, Library } from "../library";
 
@@ -38,6 +40,12 @@ export interface PortHost {
   addSettingsSection: (section: SettingDefinitionItem) => void;
   /** Adds a format to the export dialog, after PDF. */
   addExportFormat: (format: ExportFormat) => void;
+  /**
+   * Adds to the editor of .fountain files (not notes, which take
+   * plugin.registerEditorExtension): an extension, and a completion source
+   * beside the character names. Only editors opened after take them.
+   */
+  addScriptEditor: (extension: Extension, completion?: CompletionSource) => void;
 }
 
 /** Groups the ports added, read by the settings tab. */
@@ -46,8 +54,11 @@ export const portSettingSections: SettingDefinitionItem[] = [];
 /** Formats the ports added, offered by the export dialog. */
 export const portExportFormats: ExportFormat[] = [];
 
+/** What the ports added to the editor of .fountain files. */
+export const portScriptEditor: { extensions: Extension[]; completions: CompletionSource[] } = { extensions: [], completions: [] };
+
 /** Builds a host over the plugin's settings object, keeping each port's settings in `settings.ports`. */
-export function makePortHost(base: Omit<PortHost, "portSettings" | "addSettingsSection" | "addExportFormat">): PortHost {
+export function makePortHost(base: Omit<PortHost, "portSettings" | "addSettingsSection" | "addExportFormat" | "addScriptEditor">): PortHost {
   return {
     ...base,
     portSettings<T extends object>(name: string, defaults: T): T {
@@ -60,5 +71,9 @@ export function makePortHost(base: Omit<PortHost, "portSettings" | "addSettingsS
     },
     addSettingsSection: (section) => portSettingSections.push(section),
     addExportFormat: (format) => portExportFormats.push(format),
+    addScriptEditor: (extension, completion) => {
+      portScriptEditor.extensions.push(extension);
+      if (completion) portScriptEditor.completions.push(completion);
+    },
   };
 }

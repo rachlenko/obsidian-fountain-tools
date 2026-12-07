@@ -4,6 +4,7 @@ import { defaultKeymap, history, historyKeymap, redo } from "@codemirror/command
 import { type HoverPopover, type Menu, Notice, Platform, Scope, setIcon, TextFileView, type TFile, type ViewStateResult, type WorkspaceLeaf } from "obsidian";
 import { defaultViewMode, hotkeysOf, livePreview, onConfigChanged, readableLineLength, showLineNumbers } from "../obsidianConfig";
 import { characterCompletion } from "./completion";
+import { portScriptEditor } from "../ports/host";
 import { findInScript, openFind } from "./find";
 import { type LinkHost, linksChanged, vaultLinks } from "./links";
 import { cycleLineType, lineTypeCycling } from "./cycling";
@@ -486,7 +487,7 @@ export class FountainView extends TextFileView {
     }
     const editing = [
       EditorView.contentAttributes.of({ spellcheck: "true" }),
-      characterCompletion(() => this.host.noteNames(this)),
+      characterCompletion(() => this.host.noteNames(this), portScriptEditor.completions),
       lineTypeCycling(),
       vaultLinks(this.linkHost, false),
     ];
@@ -792,6 +793,7 @@ export class FountainView extends TextFileView {
         cutHistory((change) => this.host.changeCutsFile(change)),
         changeTint(),
         checkMarks(),
+        ...portScriptEditor.extensions,
         readMark(),
         findInScript(),
         drawSelection(),
